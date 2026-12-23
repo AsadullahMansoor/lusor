@@ -20,6 +20,10 @@ folder per app, with a `SKILL.md` file starting with `name`, `description`,
 4. The skill is reviewed, run on a real phone, and moved to `skills/` with a
    `verification.json` once it passes.
 
+Merges into `skills-unverified/` earn 0 credits; the 2,500 Lusor credit bounty
+in [Credit bounty](../skills/README.md#credit-bounty) applies only after Lusor
+verifies the skill on a real phone and promotes it into `skills/`.
+
 By submitting a pull request here, contributors confirm the skill is their own
 work and license it under the MIT License in [`LICENSE`](LICENSE). We keep
 their GitHub handle in `author` when the skill is moved to `skills/`.

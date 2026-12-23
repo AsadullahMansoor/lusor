@@ -1,64 +1,11 @@
-# Challenge submissions
+# Historical challenge submissions
 
-Each submission lives in its own folder named after your GitHub handle under `challenges/submissions/`.
+This folder archives historical submissions from Lusor's retired offline challenges. Do not add new files under `challenges/submissions/`.
 
-## Track 1 layout (`mobile-agent-debug`)
+## Current hiring challenge
 
-```text
-challenges/submissions/
-  your-github-handle/
-    solution.mjs   (or solution.py)
-    NOTES.md
-```
+All new hiring challenge applicants submit a Real-Phone App Skill under `skills-unverified/<app>/SKILL.md`. Follow the full instructions in [`challenges/README.md`](../README.md) and the skill format guide in [`skills/README.md`](../../skills/README.md).
 
-Required files for Track 1:
+## Contributor License Agreement
 
-- `solution.mjs` or `solution.py`: passing solution using only the Node.js 18+ or Python 3.9+ standard library.
-- `NOTES.md`: brief explanation of the root cause and fix for each bug.
-
-## Track 2 layout (`custom-app-eval`, recommended)
-
-Track 2 is recommended to stand out because every submission builds a unique offline eval scenario for a distinct app flow.
-
-```text
-challenges/submissions/
-  your-github-handle/
-    custom-app-eval/
-      screens.json
-      solution.mjs   (or solution.py)
-      test.mjs       (or test.py)
-      NOTES.md
-```
-
-Required files for Track 2:
-
-- `screens.json`: 4 to 6 Lusor-format UI tree snapshots (at least 4 screens) with anonymized or fictional data modeling at least 2 distinct mobile failure modes.
-- `solution.mjs` or `solution.py`: zero-dependency Node.js 18+ or Python 3.9+ agent solving the scenario.
-- `test.mjs` or `test.py`: zero-dependency test script verifying both the base run and a shifted-ref mutation, exiting with status `0` on pass.
-- `NOTES.md`: short summary of the app flow, failure modes modeled, agent strategy, and shifted-ref coverage.
-
-## Local verification before opening a pull request
-
-Track 1:
-
-```bash
-HANDLE="your-github-handle"
-node challenges/mobile-agent-debug/check.mjs "challenges/submissions/$HANDLE/solution.mjs"
-python3 challenges/mobile-agent-debug/check.py "challenges/submissions/$HANDLE/solution.py"
-```
-
-Track 2:
-
-```bash
-HANDLE="your-github-handle"
-node challenges/custom-app-eval/validate.mjs "challenges/submissions/$HANDLE/custom-app-eval"
-python3 challenges/custom-app-eval/validate.py "challenges/submissions/$HANDLE/custom-app-eval"
-```
-
-## Pull request rules
-
-- Touch only files inside your own `challenges/submissions/` handle folder.
-- Do not add `node_modules`, external packages, lockfiles, symlinks, or binary files.
-- Do not include API keys, credentials, or real personal data.
-- Confirm the local checker or validator exits with status `0` on your submission before opening the pull request.
-- Submissions under this directory are for evaluation only and are not shipped in Lusor product code. If you want a skill considered for Lusor's official public catalog, contribute it through `skills-unverified/<app>/` following [`skills/README.md`](../../skills/README.md).
+Signing the [Lusor Contributor License Agreement (v1.0)](../../CLA.md) at [https://lusor.ai/cla](https://lusor.ai/cla) is optional for hiring evaluation. If you sign the CLA, Lusor may merge, verify, publish, and ship your pull request with zero cash owed. Skills earn 2,500 Lusor credits only after Lusor verifies them on a real phone and promotes them into the main verified `skills/` catalog under the [credit bounty policy](../../skills/README.md#credit-bounty). Merging into `skills-unverified/` earns 0 credits. If you do not sign the CLA, Lusor evaluates your pull request for hiring consideration and closes it unused.

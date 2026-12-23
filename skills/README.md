@@ -141,20 +141,23 @@ Lusor's agent does. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Credit bounty
 
-Lusor pays Lusor credits for app skill pull requests it merges:
+Lusor pays Lusor credits only when a skill or update is verified by Lusor on a
+real phone and promoted or merged into the main verified `skills/` catalog:
 
-| Pull request | Credits |
+| Verified catalog landing | Credits |
 |---|---|
-| A new app skill verified on a real phone: `SKILL.md` and `verification.json`, with a clean review and passing CI checks | 2,500 |
-| A substantive flow or reference: a new `references/*.md` file, or substantial verified flow depth added to an existing app skill | 500 |
+| A new app skill fully verified by Lusor on a real phone and promoted into the main verified `skills/` catalog, with `SKILL.md`, `verification.json`, a clean review and passing CI checks | 2,500 |
+| A substantive flow or `references/*.md` update to an existing app skill in `skills/`, verified on a real phone and merged into `skills/` | 500 |
 
-Lusor grants credits only after maintainer review and merge. Opening a pull
-request earns nothing. A pull request counts as merged when Lusor applies it,
-as [CONTRIBUTING.md](../CONTRIBUTING.md) describes.
+Opening a pull request earns 0 credits. Merges into `skills-unverified/` earn 0
+credits. Lusor grants credits only after maintainer verification on a real phone
+and promotion or merge into `skills/`. A change counts as merged when Lusor
+applies it, as [CONTRIBUTING.md](../CONTRIBUTING.md) describes.
 
 Typo fixes, formatting-only edits, link fixes and duplicate new skill
 submissions for apps already in `skills/` do not qualify. Substantive updates
-and `references/*.md` files for existing skills qualify for the 500-credit tier.
+and `references/*.md` files for existing skills in `skills/` qualify for the
+500-credit tier only after real-phone verification and merge into `skills/`.
 
 Every pull request follows these rules:
 
@@ -184,5 +187,7 @@ Copy this checklist into your pull request description and tick each line:
 
 Put your Lusor workspace ID in the pull request description. To keep your
 account details off GitHub, email support@lusor.ai instead, with a link to the
-merged pull request and your Lusor account email. Lusor credits the workspace
-after maintainer review and merge.
+pull request and your Lusor account email. Lusor credits the workspace only
+after the skill or update is verified on a real phone and promoted or merged
+into `skills/`, not when a pull request opens or merges into
+`skills-unverified/`.
