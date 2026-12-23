@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0]
+
+Added a native Live View side pane to the Pi Roam 1.10.0 plugin (`lusor.phone-use`):
+
+- Registers a session side pane (`Live View`) beside the conversation with a phone picker, status indicator, refresh action, and session-scoped access control (read-only viewers can inspect screens; edit or use permissions are required to control phones or stop tasks).
+- Tracks active and paused Lusor Cloud runs (`agent`, `interact`, `scrape`, `crawl`, and `search`) per session, embeds the validated `https://app.lusor.ai` Live View iframe with Stop task and Open in Lusor Dashboard controls, and links idle Cloud phones directly to the Lusor Dashboard.
+- Streams local phones attached to the computer running Pi Roam over Pi Roam's native binary transport with zero open localhost ports: Android Emulators over direct HTTP/2 gRPC with `adb screencap` fallback, USB and Wi-Fi Android phones over `adb`, booted macOS iOS Simulators over `xcrun simctl`, and local WebDriverAgent iPhones over read-only H.264 video when a stream is active, with screenshot polling when idle.
+- Supports click-to-tap and Back/Home navigation buttons on local Android phones, Android Emulators, and WebDriverAgent iPhones, and stops local streams as soon as the side pane closes.
+
+## [0.4.0]
+
+Added a native Pi Roam 1.10.0 plugin (`lusor.phone-use`) under `roam/` alongside the existing Pi CLI extension:
+
+- Declares `chord.plugins: ["roam"]`, exports `./roam/contract`, and marks `@earendil-works/pi-roam` as an optional peer dependency so Pi CLI installs are unaffected.
+- Uses zero external runtime dependencies inside `roam/` (pure Node `fetch` and `child_process` plus `@earendil-works/pi-roam/v1*` and host `react`), so Pi Roam Desktop 1.10.0 loads directly from a local `packages/pi` or `packages/pi/roam` folder without running `npm install`.
+- Adds encrypted in-app Lusor Cloud API key and optional custom API URL settings inside Pi Roam Settings (`pi.secrets`), login-shell environment tracking (`pi.shell-env`) for `LUSOR_API_KEY`, `LUSOR_API_URL`, `LUSOR_CLI_BIN`, and `PATH`, and macOS and Linux user bin `PATH` discovery so `lusor`, `adb`, `iproxy`, `xcrun`, and `node` work when Pi Roam runs as a desktop app.
+- Registers all 8 Lusor tools (`devices`, `interact`, `agent`, `scrape`, `crawl`, `map`, `search`, `account`) under `lusor__phone_use__tools` with per-place Settings switches, 0-based `interact` targeting with `stale_ref` recovery, GET-only cloud retries with API key redaction, and local Android (Wi-Fi, USB, emulators) and iPhone (isolated-tunnel WebDriverAgent, USB `iproxy`, Simulators) execution through the `lusor` CLI.
+
 ## [0.3.4]
 
 Improved phone discovery and local CLI error reporting in `lusor_devices` and local mode:

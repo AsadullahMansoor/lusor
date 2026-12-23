@@ -1,6 +1,6 @@
 {
   "name": "@lusor/pi-phone-use",
-  "version": "0.3.4",
+  "version": "0.5.0",
   "description": "Phone use for Pi. Scrape, crawl and interact with mobile app data on iOS and Android devices through Lusor.",
   "homepage": "https://docs.lusor.ai",
   "bugs": {
@@ -16,6 +16,8 @@
   "keywords": [
     "pi-package",
     "pi-extension",
+    "pi-roam",
+    "pi-roam-plugin",
     "phone",
     "mobile",
     "iphone",
@@ -28,10 +30,17 @@
     "ai-agent",
     "lusor"
   ],
+  "exports": {
+    "./roam/contract": "./roam/contract.ts"
+  },
   "files": [
     "src",
     "skills",
     "assets",
+    "roam",
+    "!roam/test",
+    "!roam/types",
+    "!roam/tsconfig.ci.json",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -43,11 +52,18 @@
     "skills": [
       "./skills"
     ],
-    "image": "https://unpkg.com/@lusor/pi-phone-use@0.3.4/assets/preview.png"
+    "image": "https://unpkg.com/@lusor/pi-phone-use@0.5.0/assets/preview.png"
+  },
+  "chord": {
+    "plugins": [
+      "roam"
+    ]
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit && npm pack --dry-run"
+    "typecheck": "tsc --noEmit && tsc -p roam/tsconfig.ci.json --noEmit",
+    "typecheck:roam": "tsc -p roam/tsconfig.ci.json --noEmit",
+    "test": "bun test roam/test",
+    "check": "bun run typecheck && bun test roam/test && npm pack --dry-run"
   },
   "dependencies": {
     "@lusor/sdk": "^2.1.0"
@@ -55,8 +71,14 @@
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-roam": "^1.10.0",
     "@earendil-works/pi-tui": "*",
     "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-roam": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@earendil-works/pi-ai": "^1.9.0",
