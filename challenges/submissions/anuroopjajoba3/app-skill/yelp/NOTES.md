@@ -5,7 +5,7 @@
 - Mac: macOS 27.3.1, Xcode 27.3
 - Lusor CLI: lusor-ai 0.2.5, local mode, no Lusor account and no model key
 - Runner: Lusor WebDriverAgent from `apps/ios-wda`, signed with a free personal team, reached with `iproxy 8100 8100`
-- Yelp app: com.yelp.yelpiphone, version XX.XX.X
+- Yelp app: com.yelp.yelpiphone, version 26.51.0
 - Mode: `interact --direct` turns only (state, tap, fill, swipe), signed out of Yelp
 
 ## UI traps found on the phone
