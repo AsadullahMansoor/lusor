@@ -5,7 +5,7 @@
 - Mac: macOS 27.3.1, Xcode 27.3
 - Lusor CLI: lusor-ai 0.2.5, local mode, no Lusor account and no model key
 - Runner: Lusor WebDriverAgent from `apps/ios-wda`, signed with a free personal team, reached with `iproxy 8100 8100`
-- Yelp app: com.yelp.yelpiphone, version [VERIFY from Settings > Apps > Yelp]
+- Yelp app: com.yelp.yelpiphone, version XX.XX.X
 - Mode: `interact --direct` turns only (state, tap, fill, swipe), signed out of Yelp
 
 ## UI traps found on the phone
@@ -55,7 +55,6 @@ stale_ref: StaleRefError: snapshot ref "e12" is stale because the phone screen c
 
 Result: pass. Reported The Crown Tavern, 4.2 stars, 208 reviews, Bars, American, Pizza, closed until 5:00 PM tomorrow, 99 Hanover St, Manchester, NH 03101, no price level shown. Matches the screen.
 
-Evidence clip: [VERIFY link to a short recording, or remove this line]
 
 ## Limits
 - Tested on one iPhone, signed out. Signed in screens may add prompts.
