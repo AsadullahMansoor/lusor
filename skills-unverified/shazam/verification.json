@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-23",
+      "result": "pass",
+      "task": "Compare the top ten of Global Chart and Radio Spins and locate Babydoll by Jamie Miller in both numbered lists.",
+      "platform": "android",
+      "device": "OnePlus 7T",
+      "os_version": "Android 12",
+      "app_version": "17.3.0-261203"
+    }
+  ]
+}
